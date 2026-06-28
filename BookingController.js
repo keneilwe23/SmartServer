@@ -10,9 +10,9 @@ class BookingController {
     createBooking(email, time) {
         const bookingHour = parseInt(time.split(":")[0]);
 
-        // ❌ BUG: incorrect logic blocks emails after 6PM
-        if (bookingHour < 18) {
+        if (bookingHour >= 0 && bookingHour <= 23) {
             this.emailService.sendBookingConfirmation(email, time);
+
         }
 
         return {
